@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Signup</title>
+<style>
+body { font-family: Arial; background: linear-gradient(to right,#4facfe,#00f2fe); display:flex; justify-content:center; align-items:center; height:100vh;}
+.card { background:white; padding:25px; width:320px; border-radius:10px; }
+input,button { width:100%; padding:10px; margin:8px 0; }
+button { background:#28a745; color:white; border:none; }
+</style>
+</head>
+<body>
+
+<div class="card">
+<h2>Signup</h2>
+<input id="name" placeholder="Name">
+<input id="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+<button onclick="signup()">Signup</button>
+<p><a href="login.html">Login</a></p>
+</div>
+
+<script>
+function signup(){
+    fetch('/signup',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+            name:document.getElementById("name").value,
+            email:document.getElementById("email").value,
+            password:document.getElementById("password").value
+        })
+    }).then(r=>r.text()).then(d=>{
+        alert(d);
+        window.location="login.html";
+    });
+}
+</script>
+
+</body>
+</html>

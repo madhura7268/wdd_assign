@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Madhura Bhaskare - Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Madhura Bhaskare</h1>
+        <p>Computer Science Student</p>
+    </header>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <section id="about">
+        <h2>About Me</h2>
+        <div class="profile">
+        <img src="profile.jpg" class="profile-pic">
+        <p>
+            I am a Computer Science student interested in web development 
+            and programming. I enjoy learning new technologies and building small projects.
+        </p>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2>Skills</h2>
+        <div class="skill-box">
+            <div>HTML</div>
+            <div>CSS</div>
+            <div>JavaScript</div>
+            <div>C Programming</div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>Projects</h2>
+        <div class="project">
+           <h3>TIC TAC TOE</h3>
+           <p>Simple game using HTML, CSS and JavaScript.</p>
+           <p>
+           <a href="https://github.com/madhura7268/TicTacToe">
+               View on GitHub
+           </a>
+           </p>
+        </div>
+        <div class="project">
+            <h3>Internship portal</h3>
+            <p>Web-based portal developed to manage internship applications and records.</p>
+            <a href="https://github.com/madhura7268/InternMatchAImodel">
+               View on GitHub
+           </a>
+        </div>
+    </section>
+
+   <section id="contact">
+    <h2>Contact</h2>
+
+    <p><strong>Phone:</strong> 9876543210</p>
+    <p><strong>Email:</strong> bhaskaremadhura@email.com</p>
+
+    <form onsubmit="validateForm(); return false;">
+        <label>Name:</label><br>
+        <input type="text" id="name"><br><br>
+
+        <label>Email:</label><br>
+        <input type="email" id="email"><br><br>
+
+        <input type="submit" value="Submit">
+    </form>
+</section>
+
+    <footer>
+        <p>© 2026 Madhura Bhaskare</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

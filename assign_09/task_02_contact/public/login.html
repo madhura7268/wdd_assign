@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<style>
+body { font-family: Arial; background: linear-gradient(to right,#4facfe,#00f2fe); display:flex; justify-content:center; align-items:center; height:100vh;}
+.card { background:white; padding:25px; width:320px; border-radius:10px; }
+input,button { width:100%; padding:10px; margin:8px 0; }
+button { background:#007bff; color:white; border:none; }
+</style>
+</head>
+<body>
+
+<div class="card">
+<h2>Login</h2>
+<input id="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+</div>
+
+<script>
+function login(){
+    fetch('/login',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+            email:email.value,
+            password:password.value
+        })
+    })
+    .then(r=>r.json())
+    .then(d=>{
+        if(!d.token){ alert("Invalid"); return;}
+        localStorage.setItem("token", d.token);
+        window.location="contacts.html";
+    });
+}
+</script>
+
+</body>
+</html>

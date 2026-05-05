@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../assign_01"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "assign_01"
+	}
+}

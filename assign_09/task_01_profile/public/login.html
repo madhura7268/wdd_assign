@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+.card {
+    background: white;
+    width: 350px;
+    padding: 25px;
+    border-radius: 12px;
+}
+h2 { text-align: center; }
+label { display: block; margin-top: 10px; }
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 6px;
+}
+#msg { text-align: center; margin-top: 10px; color: red; }
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+<h2>Login</h2>
+
+<label>Email</label>
+<input id="email">
+
+<label>Password</label>
+<input id="password" type="password">
+
+<button id="btn" onclick="login()">Login</button>
+
+<p>Don't have account? <a href="signup.html">Signup</a></p>
+
+<p id="msg"></p>
+</div>
+
+<script>
+function login() {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const msg = document.getElementById("msg");
+    const btn = document.getElementById("btn");
+
+    if (!email || !password) {
+        msg.innerText = "All fields required";
+        return;
+    }
+
+    btn.innerText = "Logging in...";
+    btn.disabled = true;
+
+    fetch('/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (!data.token) {
+            msg.innerText = "Invalid credentials";
+            btn.innerText = "Login";
+            btn.disabled = false;
+            return;
+        }
+
+        localStorage.setItem("token", data.token);
+        window.location = "profile.html";
+    });
+}
+</script>
+
+</body>
+</html>

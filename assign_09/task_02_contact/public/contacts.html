@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Contacts</title>
+<style>
+body { font-family: Arial; background: linear-gradient(to right,#4facfe,#00f2fe); }
+.container { width:400px; margin:30px auto; background:white; padding:20px; border-radius:10px; }
+input,button { width:100%; padding:8px; margin:5px 0; }
+.item { background:#f1f1f1; padding:10px; margin:5px 0; border-radius:6px; }
+button { cursor:pointer; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h3>Contact Book</h3>
+
+<input id="name" placeholder="Name">
+<input id="phone" placeholder="Phone">
+<input id="email" placeholder="Email">
+<input id="address" placeholder="Address">
+
+<button onclick="add()">Add Contact</button>
+
+<input id="search" placeholder="Search">
+<button onclick="load()">Search</button>
+
+<div id="list"></div>
+
+<button onclick="prev()">Prev</button>
+<button onclick="next()">Next</button>
+
+<button onclick="exportCSV()">Export CSV</button>
+<button onclick="logout()">Logout</button>
+
+</div>
+
+<script>
+const token = localStorage.getItem("token");
+let page = 1;
+
+if(!token){ window.location="login.html"; }
+
+function add(){
+    fetch('/contacts',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','auth':token},
+        body:JSON.stringify({
+            name:name.value,
+            phone:phone.value,
+            email:email.value,
+            address:address.value
+        })
+    }).then(()=>load());
+}
+
+function load(){
+    fetch(`/contacts?search=${search.value}&page=${page}`,{
+        headers:{'auth':token}
+    })
+    .then(r=>r.json())
+    .then(data=>{
+        list.innerHTML="";
+        data.forEach(c=>{
+            list.innerHTML+=`
+            <div class="item">
+            <b>${c.name}</b> (${c.phone})<br>
+            ${c.email}<br>${c.address}<br>
+            <button onclick="del(${c.id})">Delete</button>
+            </div>`;
+        });
+    });
+}
+
+function del(id){
+    fetch('/contacts/'+id,{
+        method:'DELETE',
+        headers:{'auth':token}
+    }).then(()=>load());
+}
+
+function prev(){ if(page>1) page--; load(); }
+function next(){ page++; load(); }
+
+function exportCSV(){ window.open('/export'); }
+
+function logout(){
+    localStorage.removeItem("token");
+    window.location="login.html";
+}
+
+load();
+</script>
+
+</body>
+</html>

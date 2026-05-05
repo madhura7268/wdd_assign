@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+
+<students 
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:noNamespaceSchemaLocation="student.xsd">
+
+    <student>
+        <name>Madhura Bhaskare</name>
+        <branch>CSE</branch>
+        <PRN>245100001</PRN>
+        <email>madhura@gmail.com</email>
+    </student>
+
+    <student>
+        <name>Nisha Mane</name>
+        <branch>CSE</branch>
+        <PRN>245100234</PRN>
+        <email>nisha@gmail.com</email>
+    </student>
+
+</students>

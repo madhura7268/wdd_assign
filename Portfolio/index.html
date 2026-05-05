@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <h2 class="logo">Madhura</h2>
+    <nav>
+        <a onclick="showSection('home')">Home</a>
+        <a onclick="showSection('about')">About</a>
+        <a onclick="showSection('skills')">Skills</a>
+        <a onclick="showSection('projects')">Projects</a>
+        <a onclick="showSection('contact')">Contact</a>
+    </nav>
+</header>
+
+<main>
+
+<section id="home" class="section active-section hero">
+    <h1>Hello, I’m Madhura</h1>
+    <p>Second Year CSE Student | Web Developer</p>
+</section>
+
+<section id="about" class="section">
+    <h2>About Me</h2>
+    <div class="card">
+        <p>
+            I am a Computer Science student at Walchand College of Engineering.
+            I enjoy building structured and interactive web applications.
+        </p>
+    </div>
+</section>
+
+<section id="skills" class="section">
+    <h2>Skills</h2>
+
+    <div class="skill-card">
+        <p>HTML</p>
+        <div class="bar"><div class="fill html"></div></div>
+    </div>
+
+    <div class="skill-card">
+        <p>CSS</p>
+        <div class="bar"><div class="fill css"></div></div>
+    </div>
+
+    <div class="skill-card">
+        <p>JavaScript</p>
+        <div class="bar"><div class="fill js"></div></div>
+    </div>
+</section>
+
+<section id="projects" class="section">
+    <h2>Projects</h2>
+
+    <div class="project-grid">
+        <div class="project-card">
+            <h3>Portfolio Website</h3>
+            <p>HTML, CSS, JavaScript</p>
+        </div>
+
+        <div class="project-card">
+            <h3>ERP Mini Module</h3>
+            <p>Frontend + Database</p>
+        </div>
+
+        <div class="project-card">
+            <h3>Calculator App</h3>
+            <p>JavaScript Logic</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="section">
+    <h2>Contact Me</h2>
+
+    <form onsubmit="return validateForm()">
+        <input type="text" id="name" placeholder="Name">
+        <input type="email" id="email" placeholder="Email">
+        <textarea id="message" placeholder="Message"></textarea>
+        <button type="submit">Send</button>
+        <p id="error"></p>
+    </form>
+</section>
+
+</main>
+
+<footer>
+    <p>© 2025 Madhura Bhaskare</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

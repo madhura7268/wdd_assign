@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Signup</title>
+
+<style>
+body {
+    font-family: Arial;
+background: linear-gradient(to right, #4facfe, #00f2fe);    
+display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.card {
+    background: white;
+    width: 350px;
+    padding: 25px;
+    border-radius: 12px;
+}
+h2 { text-align: center; }
+label { display: block; margin-top: 10px; }
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 6px;
+}
+#msg { text-align: center; margin-top: 10px; }
+.success { color: green; }
+.error { color: red; }
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+<h2>Create Account</h2>
+
+<label>Name</label>
+<input id="name">
+
+<label>Email</label>
+<input id="email">
+
+<label>Password</label>
+<input id="password" type="password">
+
+<label>Confirm Password</label>
+<input id="cpassword" type="password">
+
+<button id="btn" onclick="signup()">Signup</button>
+
+<p>Already have account? <a href="login.html">Login</a></p>
+
+<p id="msg"></p>
+</div>
+
+<script>
+function signup() {
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const cpassword = document.getElementById("cpassword").value.trim();
+    const msg = document.getElementById("msg");
+    const btn = document.getElementById("btn");
+
+    msg.className = "error";
+
+    if (!name || !email || !password || !cpassword) {
+        msg.innerText = "All fields required";
+        return;
+    }
+
+    if (password !== cpassword) {
+        msg.innerText = "Passwords do not match";
+        return;
+    }
+
+    btn.innerText = "Creating...";
+    btn.disabled = true;
+
+    fetch('/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, password })
+    })
+    .then(res => res.text())
+    .then(() => {
+        msg.className = "success";
+        msg.innerText = "Signup successful";
+
+        setTimeout(() => {
+            window.location = "login.html";
+        }, 1200);
+    });
+}
+</script>
+
+</body>
+</html>

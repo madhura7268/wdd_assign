@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Profile</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f5f7fa;
+    margin: 0;
+}
+.nav {
+    background: #667eea;
+    color: white;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+}
+.container {
+    width: 400px;
+    margin: 30px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+}
+button {
+    padding: 8px;
+    margin: 5px;
+}
+pre {
+    background: #eee;
+    padding: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="nav">
+    <div>Profile Dashboard</div>
+    <button onclick="logout()">Logout</button>
+</div>
+
+<div class="container">
+
+<input id="phone" placeholder="Phone">
+<input id="address" placeholder="Address">
+
+<button onclick="create()">Create</button>
+<button onclick="getProfile()">View</button>
+<button onclick="update()">Update</button>
+<button onclick="del()">Delete</button>
+
+<pre id="output"></pre>
+
+</div>
+
+<script>
+const token = localStorage.getItem("token");
+
+if (!token) {
+    window.location = "login.html";
+}
+
+function create() {
+    fetch('/profile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'auth': token },
+        body: JSON.stringify({
+            phone: document.getElementById("phone").value,
+            address: document.getElementById("address").value
+        })
+    })
+    .then(res => res.text())
+    .then(data => output.innerText = data);
+}
+
+function getProfile() {
+    fetch('/profile', {
+        headers: { 'auth': token }
+    })
+    .then(res => res.json())
+    .then(data => {
+        output.innerText = JSON.stringify(data, null, 2);
+    });
+}
+
+function update() {
+    fetch('/profile', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'auth': token },
+        body: JSON.stringify({
+            phone: document.getElementById("phone").value,
+            address: document.getElementById("address").value
+        })
+    })
+    .then(res => res.text())
+    .then(data => output.innerText = data);
+}
+
+function del() {
+    fetch('/profile', {
+        method: 'DELETE',
+        headers: { 'auth': token }
+    })
+    .then(res => res.text())
+    .then(data => output.innerText = data);
+}
+
+function logout() {
+    localStorage.removeItem("token");
+    window.location = "login.html";
+}
+
+window.onload = getProfile;
+</script>
+
+</body>
+</html>
